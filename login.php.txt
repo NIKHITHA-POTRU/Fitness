@@ -1,0 +1,55 @@
+<?php
+session_start(); // Start the session to track logged-in users
+
+// Include database connection
+include('db_connection.php'); // We’ll define this file in the next step
+
+if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+    // Get the form data
+    $username = $_POST['username'];
+    $password = $_POST['password'];
+
+    // Prepare the SQL query
+    $query = "SELECT * FROM users WHERE username = ?";
+    
+    // Prepare statement to prevent SQL Injection
+    if ($stmt = $conn->prepare($query)) {
+        $stmt->bind_param("s", $username);  // Bind the username parameter
+        $stmt->execute();
+        $result = $stmt->get_result();
+        
+        // Check if the user exists
+        if ($result->num_rows > 0) {
+            // Fetch user data
+            $user = $result->fetch_assoc();
+            
+            // Verify the password (hashed comparison)
+            if (password_verify($password, $user['password'])) {
+                // Password matches, set session variable
+                $_SESSION['user_id'] = $user['id'];
+                $_SESSION['username'] = $user['username'];
+                header("Location: dashboard.php"); // Redirect to the dashboard
+                exit();
+            } else {
+                echo "Incorrect password.";
+            }
+        } else {
+            echo "User does not exist.";
+        }
+        
+        $stmt->close();
+    }
+}
+
+?>
+
+<!-- Login Form (this should be in the same file or included in HTML) -->
+<form action="login.php" method="post">
+    <label for="username">Username:</label>
+    <input type="text" name="username" id="username" required>
+
+    <label for="password">Password:</label>
+    <input type="password" name="password" id="password" required>
+
+    <button type="submit">Login</button>
+</form>

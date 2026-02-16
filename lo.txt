@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Fitness Club</title>
+    <style>
+        /* Your existing styles */
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">Fitness Club</div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="registration.html">Registration</a></li>
+                <li><a href="find-trainer.html">Find a Trainer</a></li>
+                <li><a href="nutrition.html">Nutrition</a></li>
+                <li><a href="timetable.html">Timetable</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section>
+        <h2>Login</h2>
+        <form action="your-login-action.php" method="POST">
+            <label for="username">Username:</label>
+            <input type="text" id="username" name="username" required><br><br>
+            <label for="password">Password:</label>
+            <input type="password" id="password" name="password" required><br><br>
+            <button type="submit">Login</button>
+        </form>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Fitness Club. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>

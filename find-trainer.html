@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find a Trainer - Fitness Club</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: lightblue;
+        }
+
+        header {
+            background-color: lightgreen;
+            color: black;
+            padding: 10px 0;
+            text-align: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        nav ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        nav ul li {
+            display: inline;
+            margin: 0 15px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .find-trainer {
+            padding: 10px;
+            background-color: white;
+            margin: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .trainer-list {
+            margin-top: 20px;
+        }
+
+        .trainer-item {
+            border-bottom: 1px solid #ccc;
+            padding: 10px 0;
+        }
+
+        footer {
+            text-align: center;
+            padding: 10px 0;
+            background-color: #333;
+            color: white;
+            position: fixed;
+            width: 100%;
+            bottom: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">Fitness Club</div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+<li><a href="#">Login</a></li>
+<li><a href="C:\Users\Admin\Desktop\RTRP\registration.html">Registration</a></li>
+                <li><a href="find-trainer.html">Find a Trainer</a></li>
+                   <li><a href="#">Nutrition</a></li>
+                <li><a href="#">Timetable</a></li>
+             
+                
+            </ul>
+        </nav>
+    </header>
+
+    <section class="find-trainer">
+        <h2>Find a Trainer</h2>
+        <form id="trainer-form">
+            <label for="specialty">Specialty:</label>
+            <select id="specialty">
+                <option value="all">All</option>
+                <option value="strength">Strength Training</option>
+                <option value="cardio">Cardio</option>
+                <option value="yoga">Yoga</option>
+                <option value="nutrition">Nutrition</option>
+            </select>
+
+            <label for="experience">Experience Level:</label>
+            <select id="experience">
+                <option value="all">All</option>
+                <option value="beginner">Beginner</option>
+                <option value="intermediate">Intermediate</option>
+                <option value="advanced">Advanced</option>
+            </select>
+
+            <button type="button" onclick="findTrainers()">Search</button>
+        </form>
+
+        <div class="trainer-list" id="trainer-list">
+            <!-- Trainers will be listed here -->
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Fitness Club. All rights reserved.</p>
+    </footer>
+
+    <script>
+        function findTrainers() {
+            const specialty = document.getElementById('specialty').value;
+            const experience = document.getElementById('experience').value;
+
+            const trainers = [
+    { name: 'Emily Johnson', specialty: 'yoga', experience: 'beginner' },
+    { name: 'Sophia Lee', specialty: 'yoga', experience: 'intermediate' },
+    { name: 'Olivia Brown', specialty: 'yoga', experience: 'advanced' },
+
+    // Strength Training Trainers
+    { name: 'John Doe', specialty: 'strength', experience: 'beginner' },
+    { name: 'Sarah Davis', specialty: 'strength', experience: 'intermediate' },
+    { name: 'Chris Evans', specialty: 'strength', experience: 'advanced' },
+
+    // Cardio Trainers
+    { name: 'Jane Smith', specialty: 'cardio', experience: 'beginner' },
+    { name: 'Liam Turner', specialty: 'cardio', experience: 'intermediate' },
+    { name: 'Eva Green', specialty: 'cardio', experience: 'advanced' },
+
+    // Nutrition Trainers
+    { name: 'Michael Brown', specialty: 'nutrition', experience: 'beginner' },
+    { name: 'Lily Clark', specialty: 'nutrition', experience: 'intermediate' },
+    { name: 'David Scott', specialty: 'nutrition', experience: 'advanced' }
+
+            ];
+
+            const filteredTrainers = trainers.filter(trainer => 
+                (specialty === 'all' || trainer.specialty === specialty) &&
+                (experience === 'all' || trainer.experience === experience)
+            );
+
+            const trainerList = document.getElementById('trainer-list');
+            trainerList.innerHTML = '';
+
+            filteredTrainers.forEach(trainer => {
+                const trainerItem = document.createElement('div');
+                trainerItem.className = 'trainer-item';
+                trainerItem.innerHTML = `<strong>${trainer.name}</strong><br>Specialty: ${trainer.specialty}<br>Experience: ${trainer.experience}`;
+                trainerList.appendChild(trainerItem);
+            });
+        }
+    </script>
+</body>
+</html>

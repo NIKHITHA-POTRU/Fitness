@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Timetable - Fitness Club</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: lightblue;
+        }
+
+        header {
+            background-color: lightgreen;
+            color: black;
+            padding: 10px 0;
+            text-align: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        nav ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        nav ul li {
+            display: inline;
+            margin: 0 15px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .timetable {
+            padding: 20px;
+            background-color: white;
+            margin: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        table th, table td {
+            padding: 10px;
+            text-align: center;
+            border: 1px solid #ddd;
+        }
+
+        table th {
+            background-color: lightgreen;
+        }
+
+        footer {
+            text-align: center;
+            padding: 10px 0;
+            background-color: #333;
+            color: white;
+            position: fixed;
+            width: 100%;
+            bottom: 0;
+        }
+
+        .welcome-message {
+            text-align: center;
+            color: green;
+            font-size: 1.2em;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">Fitness Club</div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="login.html">Login</a></li>
+                <li><a href="registration.html">Registration</a></li>
+                <li><a href="find-trainer.html">Find a Trainer</a></li>
+                <li><a href="nutrition.html">Nutrition</a></li>
+                <li><a href="timetable.html">Timetable</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="timetable">
+        <div class="welcome-message" id="welcome-message"></div>
+
+        <h2>Fitness Class Timetable</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Time</th>
+                    <th>Monday</th>
+                    <th>Tuesday</th>
+                    <th>Wednesday</th>
+                    <th>Thursday</th>
+                    <th>Friday</th>
+                    <th>Saturday</th>
+                    <th>Sunday</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>5:00 AM - 7:00 AM</td>
+                    <td>Yoga</td>
+                    <td>Cardio</td>
+                    <td>Strength Training</td>
+                    <td>Yoga</td>
+                    <td>Cardio</td>
+                    <td>Rest</td>
+                    <td>Rest</td>
+                </tr>
+                <tr>
+                    <td>7:30 AM - 8:30 AM</td>
+                    <td>Strength Training</td>
+                    <td>Yoga</td>
+                    <td>Cardio</td>
+                    <td>Strength Training</td>
+                    <td>Yoga</td>
+                    <td>Rest</td>
+                    <td>Rest</td>
+                </tr>
+                <tr>
+                    <td>5:00 PM - 6:30 PM</td>
+                    <td>Cardio</td>
+                    <td>Strength Training</td>
+                    <td>Yoga</td>
+                    <td>Cardio</td>
+                    <td>Strength Training</td>
+                    <td>Rest</td>
+                    <td>Rest</td>
+                </tr>
+                <tr>
+                    <td>7:30 PM - 9:30 PM</td>
+                    <td>Yoga</td>
+                    <td>Cardio</td>
+                    <td>Strength Training</td>
+                    <td>Yoga</td>
+                    <td>Cardio</td>
+                    <td>Rest</td>
+                    <td>Rest</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Fitness Club. All rights reserved.</p>
+    </footer>
+
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const username = urlParams.get('username');
+        const preferences = urlParams.get('preferences');
+
+        const welcomeMessageEl = document.getElementById('welcome-message');
+        if (username && preferences) {
+            welcomeMessageEl.textContent = `Welcome ${username}! You are registered for ${preferences}. Enjoy your fitness classes!`;
+        } else {
+            welcomeMessageEl.textContent = `Welcome to the Fitness Class Timetable!`;
+        }
+    </script>
+
+</body>
+</html>
